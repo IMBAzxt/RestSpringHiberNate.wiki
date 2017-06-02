@@ -378,3 +378,15 @@ public class UserServiceImpl implements UserService {
 
 }
 ```
+
+## 遇到的坑
+1. persistenceUnitName重复，这个问题是因为spring配置文件和persistence.xml文件里面的冲突，此处将persistence.xml文件里面的删除，只保留了如下：
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="2.1" xmlns="http://xmlns.jcp.org/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence http://xmlns.jcp.org/xml/ns/persistence/persistence_2_1.xsd">
+    <persistence-unit name="nono" transaction-type="JTA">
+
+    </persistence-unit>
+</persistence>
+```
+2. 保存用户时数据库保存不成功，是因为没加注解@Transactional
